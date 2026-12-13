@@ -1,0 +1,6 @@
+{
+    "workbench.colorTheme": "Kaolin Breeze",
+    "explorer.confirmDelete": false,
+    "redhat.telemetry.enabled": false,
+    "python.analysis.typeCheckingMode": "basic"
+}

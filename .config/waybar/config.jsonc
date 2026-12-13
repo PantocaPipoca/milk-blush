@@ -1,0 +1,252 @@
+{
+    "layer": "top",
+    "position": "top",
+
+    "height": 32,
+    "spacing": 0,
+
+    "reload_style_on_change": true,
+
+    "modules-left": [
+        "custom/launcher",
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+
+    "modules-center": [
+        "clock",
+        "custom/schedule"
+    ],
+
+    "modules-right": [
+        "mpris",
+        "custom/weather",
+        "cpu",
+        "memory",
+        "tray",
+        "custom/notifications",
+        "group/status"
+    ],
+
+    "custom/launcher": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "fuzzel"
+    },
+
+    // GNOME style dots: small dots for workspaces, a wide pill for the active one
+    "hyprland/workspaces": {
+        "warp-on-scroll": false,
+
+        "format": "{icon}",
+        "format-icons": {
+            "default": "",
+            "active": ""
+        },
+
+        "persistent-workspaces": {
+            "DP-2": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+            "DP-1": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+        },
+
+        "sort-by-number": true
+    },
+
+    "hyprland/window": {
+        "format": "{class}",
+        "separate-outputs": true,
+
+        // Friendly names for the window classes (keys are regular expressions)
+        "rewrite": {
+            "kitty": "Terminal",
+            "pomo": "Pomodoro",
+            "firefox-esr": "Firefox",
+            "(code|com\\.microsoft\\.VSCode)": "VS Code",
+            "dev\\.vencord\\.Vesktop": "Discord",
+            "[Ss]potify": "Spotify",
+            "org\\.gnome\\.Nautilus": "Files",
+            "org\\.keepassxc\\.KeePassXC": "KeePassXC"
+        },
+
+        "max-length": 32
+    },
+
+    "clock": {
+        "interval": 1,
+
+        "format": "{:%e %b  %H:%M}",
+        "format-alt": "{:%A %e %B %Y  %H:%M:%S}",
+
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "right",
+            "on-scroll": 1,
+
+            "format": {
+                "months": "<span color='#ffffff'><b>{}</b></span>",
+                "days": "<span color='#deddda'>{}</span>",
+                "weeks": "<span color='#9a9996'>W{}</span>",
+                "weekdays": "<span color='#e05a6b'><b>{}</b></span>",
+                "today": "<span color='#e05a6b'><b><u>{}</u></b></span>"
+            }
+        },
+
+        "actions": {
+            "on-click-right": "mode",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    },
+
+    "custom/schedule": {
+        "exec": "$HOME/.config/waybar/scripts/schedule.py",
+        "return-type": "json",
+        "interval": 30,
+
+        "tooltip": true
+    },
+
+    "mpris": {
+        "format": "{player_icon}  {dynamic}",
+        "format-paused": "{status_icon}  {dynamic}",
+
+        "player-icons": {
+            "default": "󰝚",
+            "spotify": "",
+            "firefox": "󰈹"
+        },
+
+        "status-icons": {
+            "paused": "󰏤"
+        },
+
+        "dynamic-order": [
+            "title",
+            "artist"
+        ],
+
+        "dynamic-importance-order": [
+            "title",
+            "artist"
+        ],
+
+        "max-length": 26,
+
+        "tooltip-format": "{player}: {artist}, {title}",
+
+        "on-click": "playerctl play-pause",
+        "on-click-middle": "playerctl previous",
+        "on-click-right": "playerctl next"
+    },
+
+    "custom/weather": {
+        "exec": "$HOME/.config/waybar/scripts/weather.sh",
+        "return-type": "json",
+        "interval": 600,
+
+        "tooltip": true,
+
+        "on-click": "xdg-open 'https://wttr.in/'"
+    },
+
+    "cpu": {
+        "interval": 2,
+        "format": "  {usage}%",
+        "tooltip": true
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "󰍛  {percentage}%",
+        "tooltip-format": "Used: {used:0.1f} GiB\nAvailable: {avail:0.1f} GiB"
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8,
+        "show-passive-items": true
+    },
+
+    "custom/notifications": {
+        "exec": "swaync-client -swb",
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󰂚",
+            "none": "󰂜",
+            "dnd-notification": "󰂛",
+            "dnd-none": "󰂛"
+        },
+
+        "tooltip": false,
+
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw"
+    },
+
+    // GNOME keeps network, sound and power together in one pill
+    "group/status": {
+        "orientation": "horizontal",
+        "modules": [
+            "network",
+            "pulseaudio",
+            "custom/power"
+        ]
+    },
+
+    "network": {
+        "interval": 5,
+
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈀",
+        "format-disconnected": "󰤭",
+
+        "format-icons": [
+            "󰤯",
+            "󰤟",
+            "󰤢",
+            "󰤥",
+            "󰤨"
+        ],
+
+        "tooltip-format-wifi": "{essid}\nSignal: {signalStrength}%\nIP: {ipaddr}",
+        "tooltip-format-ethernet": "{ifname}\nIP: {ipaddr}",
+        "tooltip-format-disconnected": "Disconnected",
+
+        "on-click": "nm-connection-editor"
+    },
+
+    "pulseaudio": {
+        "scroll-step": 5,
+
+        "format": "{icon}",
+        "format-muted": "󰝟",
+
+        "format-icons": {
+            "headphone": "󰋋",
+            "headset": "󰋎",
+            "default": [
+                "󰕿",
+                "󰖀",
+                "󰕾"
+            ]
+        },
+
+        "tooltip-format": "{desc}\nVolume: {volume}%",
+
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+
+    "custom/power": {
+        "format": "",
+        "tooltip": false,
+
+        "on-click": "systemctl poweroff"
+    }
+}

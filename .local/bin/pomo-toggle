@@ -1,0 +1,9 @@
+#!/bin/sh
+# Opens pomo in its own kitty window (class "pomo", placed on R4 by Hyprland),
+# or closes that window if it is already open.
+
+if pgrep -f -- "--class pomo" > /dev/null; then
+    pkill -f -- "--class pomo"
+else
+    kitty --class pomo --title Pomodoro -e pomo "$@" &
+fi

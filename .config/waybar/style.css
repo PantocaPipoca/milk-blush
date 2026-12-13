@@ -1,0 +1,225 @@
+/* GNOME style top bar: solid black, white text and icons, rounded hover pills, soft red accent */
+
+@define-color background     #000000;
+@define-color foreground     #ffffff;
+@define-color muted          rgba(255, 255, 255, 0.62);
+@define-color hover          rgba(255, 255, 255, 0.14);
+@define-color dot            rgba(255, 255, 255, 0.45);
+@define-color dot-empty      rgba(255, 255, 255, 0.16);
+@define-color dot-hover      rgba(255, 255, 255, 0.80);
+@define-color accent         #e05a6b;
+@define-color popover        #2e2e32;
+@define-color popover-border rgba(255, 255, 255, 0.08);
+
+* {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+
+    min-height: 0;
+
+    font-family: "Adwaita Sans", "Cantarell", "Inter", "Symbols Nerd Font";
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ========================= */
+/* Main bar                  */
+/* ========================= */
+
+window#waybar {
+    background: @background;
+    color: @foreground;
+}
+
+/* ========================= */
+/* Tooltip (dark popover)    */
+/* ========================= */
+
+tooltip {
+    background: @popover;
+    color: @foreground;
+
+    border: 1px solid @popover-border;
+    border-radius: 12px;
+}
+
+tooltip label {
+    padding: 8px 12px;
+    color: @foreground;
+}
+
+/* ========================= */
+/* Shared pill look          */
+/* ========================= */
+
+/* Every module uses the same white for text and icons, like the GNOME panel */
+#custom-launcher,
+#window,
+#clock,
+#custom-schedule,
+#mpris,
+#custom-weather,
+#cpu,
+#memory,
+#tray,
+#custom-notifications,
+#status {
+    background: transparent;
+    color: @foreground;
+
+    margin: 3px 2px;
+    padding: 0 12px;
+
+    border-radius: 999px;
+
+    transition: all 150ms ease;
+}
+
+#custom-launcher:hover,
+#clock:hover,
+#custom-schedule:hover,
+#mpris:hover,
+#custom-weather:hover,
+#cpu:hover,
+#memory:hover,
+#custom-notifications:hover,
+#status:hover {
+    background: @hover;
+}
+
+/* ========================= */
+/* Launcher                  */
+/* ========================= */
+
+#custom-launcher {
+    margin-left: 6px;
+    font-size: 16px;
+    color: @accent;
+}
+
+/* ========================= */
+/* Workspaces (GNOME dots)   */
+/* ========================= */
+
+#workspaces {
+    margin: 3px 2px;
+    padding: 0 8px;
+    border-radius: 999px;
+}
+
+#workspaces:hover {
+    background: @hover;
+}
+
+#workspaces button {
+    min-width: 7px;
+    min-height: 7px;
+
+    margin: 10px 3px;
+    padding: 0;
+
+    border-radius: 999px;
+    background: @dot;
+    color: transparent;
+
+    transition: all 250ms ease;
+}
+
+#workspaces button label {
+    font-size: 0;
+}
+
+#workspaces button:hover {
+    background: @dot-hover;
+}
+
+/* Empty workspaces: small, faint dots that only show the spacing */
+#workspaces button.empty {
+    min-width: 5px;
+    min-height: 5px;
+    margin: 11px 3px;
+    background: @dot-empty;
+}
+
+/* The active one always wins, even when it is empty */
+#workspaces button.active,
+#workspaces button.active.empty {
+    min-width: 32px;
+    min-height: 7px;
+    margin: 10px 3px;
+    background: @accent;
+}
+
+#workspaces button.urgent {
+    background: @accent;
+    opacity: 0.6;
+}
+
+/* ========================= */
+/* Window title              */
+/* ========================= */
+
+#window {
+    padding: 0 8px;
+}
+
+/* ========================= */
+/* Centre                    */
+/* ========================= */
+
+#clock {
+    font-weight: 700;
+}
+
+#custom-schedule {
+    color: @accent;
+    padding-left: 4px;
+}
+
+/* ========================= */
+/* Right side                */
+/* ========================= */
+
+#tray {
+    padding: 0 10px;
+}
+
+#tray > .needs-attention {
+    background: @accent;
+    border-radius: 999px;
+}
+
+#custom-notifications {
+    font-size: 15px;
+}
+
+#custom-notifications.notification,
+#custom-notifications.dnd-notification {
+    color: @accent;
+}
+
+/* Network, sound and power share one pill, like GNOME's quick settings button */
+#status {
+    margin-right: 6px;
+    padding: 0 6px;
+}
+
+#network,
+#pulseaudio,
+#custom-power {
+    background: transparent;
+    color: @foreground;
+    padding: 0 6px;
+    font-size: 15px;
+}
+
+#network.disconnected,
+#pulseaudio.muted {
+    color: @muted;
+}
+
+#custom-power:hover {
+    color: @accent;
+}

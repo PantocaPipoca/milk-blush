@@ -1,0 +1,36 @@
+# pomo: terminal Pomodoro timer (https://github.com/Bahaaio/pomo)
+# Opened in its own kitty window on R4 by pomo-toggle or the pomo shell function.
+
+onSessionEnd: ask
+
+asciiArt:
+  enabled: true
+  font: mono12
+  color: "#e05a6b"
+
+work:
+  duration: 25m
+  title: focus
+  notification:
+    enabled: true
+    urgent: false
+    title: Pomodoro
+    message: Focus session finished, time for a break.
+  then:
+    - [pw-play, /usr/share/sounds/freedesktop/stereo/complete.oga]
+
+break:
+  duration: 5m
+  title: break
+  notification:
+    enabled: true
+    urgent: false
+    title: Pomodoro
+    message: Break is over, back to work.
+  then:
+    - [pw-play, /usr/share/sounds/freedesktop/stereo/bell.oga]
+
+longBreak:
+  enabled: true
+  after: 4
+  duration: 20m
